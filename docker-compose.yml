@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./meteor-backend
+      dockerfile: Dockerfile
+    container_name: meteor-backend
+    ports:
+      - "5000:5000"
+    networks:
+      - meteor-network
+
+  frontend:
+    build:
+      context: ./meteor-frontend
+      dockerfile: Dockerfile
+    container_name: meteor-frontend
+    environment:
+      - BACKEND_URL=http://backend:5000/submit
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - meteor-network
+
+networks:
+  meteor-network:
+    driver: bridge
